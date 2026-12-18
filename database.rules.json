@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "weatherStation": {
+      ".read": true,
+      "latest": {
+        ".write": "auth != null && auth.uid === 'REPLACE_WITH_ESP32_DEVICE_UID'",
+        ".validate": "newData.hasChildren()",
+        "temperature_dht11_c": { ".validate": "newData.isNumber()" },
+        "humidity_percent": { ".validate": "newData.isNumber()" },
+        "bmp280_detected": { ".validate": "newData.isBoolean()" },
+        "temperature_bmp280_c": { ".validate": "newData.isNumber()" },
+        "pressure_hpa": { ".validate": "newData.isNumber()" },
+        "estimated_altitude_m": { ".validate": "newData.isNumber()" },
+        "mq135_analog_raw": { ".validate": "newData.isNumber()" },
+        "mq135_digital": { ".validate": "newData.isNumber() || newData.isBoolean()" },
+        "rain_analog_raw": { ".validate": "newData.isNumber()" },
+        "rain_digital": { ".validate": "newData.isNumber() || newData.isBoolean()" },
+        "uptime_ms": { ".validate": "newData.isNumber()" },
+        "timestamp_ms": { ".validate": "newData.isNumber()" }
+      },
+      "history": {
+        ".write": "auth != null && auth.uid === 'REPLACE_WITH_ESP32_DEVICE_UID'",
+        "$recordId": {
+          ".validate": "newData.hasChildren(['timestamp_ms'])",
+          "timestamp_ms": { ".validate": "newData.isNumber()" }
+        }
+      }
+    }
+  }
+}
